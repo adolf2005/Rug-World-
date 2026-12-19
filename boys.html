@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boys Rugs | Rug World</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo">Rug<span>World</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="boys.html" class="active">Boys</a></li>
+        <li><a href="girls.html">Girls</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="cart.html" class="cart-icon">🛒 Cart <span class="cart-count" id="cartCount">0</span></a>
+  </div>
+</header>
+
+<div class="page-header">
+  <h1>Boys' Rugs</h1>
+  <p>Superheroes, speedsters, and legends — custom-made for your little guy</p>
+</div>
+
+<section class="section">
+  <div class="product-grid" id="boysGrid"></div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h4>Rug World</h4>
+      <p>Custom-made rugs for boys and girls. Gaborone, Botswana.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a><br>
+      <a href="boys.html">Boys Rugs</a><br>
+      <a href="girls.html">Girls Rugs</a><br>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📞 77429103</p>
+      <p>✉️ legaswaadolf4@gmail.com</p>
+      <p>📸 @_adolf.xyz</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Rug World. All rights reserved.</div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+const boysProducts = [
+  {
+    id: 'batman-rug',
+    name: 'Batman Rug',
+    theme: 'Dark Knight · Bat-Signal',
+    price: 450,
+    image: 'https://images.unsplash.com/photo-1608889175123-8ee362201f81?w=600&q=80'
+  },
+  {
+    id: 'spiderman-rug',
+    name: 'Spider-Man Rug',
+    theme: 'Web-Slinger · Daily Bugle',
+    price: 450,
+    image: 'https://images.unsplash.com/photo-1608889175123-8ee362201f81?w=600&q=80'
+  },
+  {
+    id: 'superman-rug',
+    name: 'Superman Rug',
+    theme: 'Man of Steel · S-Shield',
+    price: 450,
+    image: 'https://images.unsplash.com/photo-1608889175123-8ee362201f81?w=600&q=80'
+  },
+  {
+    id: 'hulk-rug',
+    name: 'Hulk Rug',
+    theme: 'Incredible Hulk · Smash',
+    price: 450,
+    image: 'https://images.unsplash.com/photo-1608889175123-8ee362201f81?w=600&q=80'
+  },
+  {
+    id: 'sonic-rug',
+    name: 'Sonic Rug',
+    theme: 'Sonic the Hedgehog · Fastest Friends',
+    price: 420,
+    image: 'https://images.unsplash.com/photo-1608889175123-8ee362201f81?w=600&q=80'
+  },
+  {
+    id: 'avengers-rug',
+    name: 'Avengers Rug',
+    theme: 'Earth\'s Mightiest Heroes',
+    price: 480,
+    image: 'https://images.unsplash.com/photo-1608889175123-8ee362201f81?w=600&q=80'
+  }
+];
+
+function renderProducts(products, gridId) {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  grid.innerHTML = products.map(p => `
+    <div class="product-card">
+      <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/600x400/e94560/ffffff?text=${encodeURIComponent(p.name)}'">
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="theme">${p.theme}</div>
+        <div class="price">P${p.price}</div>
+        <button class="add-to-cart" onclick="addToCart('${p.id}', '${p.name}', ${p.price}, '${p.image}')">Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderProducts(boysProducts, 'boysGrid');
+updateCartCount();
+</script>
+</body>
+</html>
