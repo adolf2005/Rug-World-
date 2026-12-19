@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rug World | Custom Rugs for Boys & Girls — Gaborone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo">Rug<span>World</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="boys.html">Boys</a></li>
+        <li><a href="girls.html">Girls</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="cart.html" class="cart-icon">🛒 Cart <span class="cart-count" id="cartCount">0</span></a>
+  </div>
+</header>
+
+<!-- HERO SLIDESHOW -->
+<section class="hero-slideshow" id="heroSlideshow">
+  <div class="slide active">
+    <img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=1600&q=80" alt="Kids rug room">
+    <div class="slide-overlay">
+      <div class="slide-text">
+        <h1>Custom Rugs Made for Your Little Heroes</h1>
+        <p>Batman, Spider-Man, Barbie, Hello Kitty — we bring their favourite characters to life on soft, durable rugs. Made in Gaborone.</p>
+        <a href="boys.html" class="btn">Shop Boys</a>
+        <a href="girls.html" class="btn btn-outline">Shop Girls</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=1600&q=80" alt="Colourful rug">
+    <div class="slide-overlay">
+      <div class="slide-text">
+        <h1>Soft. Durable. Uniquely Yours.</h1>
+        <p>Every rug is custom-made to order. Choose your character, size, and colour — we handle the rest.</p>
+        <a href="boys.html" class="btn">Explore Collection</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=1600&q=80" alt="Kids playroom rug">
+    <div class="slide-overlay">
+      <div class="slide-text">
+        <h1>Order Instantly via WhatsApp</h1>
+        <p>Add rugs to your cart and send your order straight to us on WhatsApp. No forms, no waiting.</p>
+        <a href="cart.html" class="btn">View Cart</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-dots">
+    <button class="dot active" onclick="goToSlide(0)"></button>
+    <button class="dot" onclick="goToSlide(1)"></button>
+    <button class="dot" onclick="goToSlide(2)"></button>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-title">
+    <h2>Shop by Category</h2>
+    <p>Custom rugs designed for boys and girls — made to order in Gaborone</p>
+  </div>
+  <div class="category-grid">
+    <a href="boys.html" class="category-card">
+      <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=800&q=80" alt="Boys rugs">
+      <div class="overlay">
+        <h3>Boys</h3>
+        <p>Batman · Spider-Man · Superman · Hulk · Sonic · Avengers</p>
+      </div>
+    </a>
+    <a href="girls.html" class="category-card">
+      <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&q=80" alt="Girls rugs">
+      <div class="overlay">
+        <h3>Girls</h3>
+        <p>Barbie · Hello Kitty · Pink Bow</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" style="background: var(--light); max-width: 100%; padding: 72px 20px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-title">
+      <h2>Why Rug World?</h2>
+      <p>Gaborone's home for custom character rugs</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; text-align: center;">
+      <div style="padding: 24px;">
+        <div style="font-size: 2.5rem; margin-bottom: 12px;">🎨</div>
+        <h3>Fully Custom</h3>
+        <p style="color: var(--gray);">Choose any character, size, and colour. Made just for your child.</p>
+      </div>
+      <div style="padding: 24px;">
+        <div style="font-size: 2.5rem; margin-bottom: 12px;">📱</div>
+        <h3>WhatsApp Ordering</h3>
+        <p style="color: var(--gray);">Add to cart, send one message. We confirm and deliver.</p>
+      </div>
+      <div style="padding: 24px;">
+        <div style="font-size: 2.5rem; margin-bottom: 12px;">🇧🇼</div>
+        <h3>Local & Fast</h3>
+        <p style="color: var(--gray);">Based in Gaborone. Delivery across Botswana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h4>Rug World</h4>
+      <p>Custom-made rugs for boys and girls. Proudly based in Gaborone, Botswana.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a><br>
+      <a href="boys.html">Boys Rugs</a><br>
+      <a href="girls.html">Girls Rugs</a><br>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📞 77429103</p>
+      <p>✉️ legaswaadolf4@gmail.com</p>
+      <p>📸 @_adolf.xyz</p>
+    </div>
+    <div class="footer-col">
+      <h4>Location</h4>
+      <p>Gaborone, Botswana</p>
+      <p>Delivery available nationwide</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Rug World. All rights reserved.
+  </div>
+</footer>
+
+<script>
+// Slideshow
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+
+function goToSlide(n) {
+  slides.forEach(s => s.classList.remove('active'));
+  dots.forEach(d => d.classList.remove('active'));
+  slides[n].classList.add('active');
+  dots[n].classList.add('active');
+  currentSlide = n;
+}
+
+function nextSlide() {
+  goToSlide((currentSlide + 1) % slides.length);
+}
+
+setInterval(nextSlide, 5000);
+
+// Cart count
+updateCartCount();
+</script>
+<script src="js/cart.js"></script>
+</body>
+</html>
