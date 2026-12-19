@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Rug World</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo">Rug<span>World</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="boys.html">Boys</a></li>
+        <li><a href="girls.html">Girls</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="cart.html" class="cart-icon">🛒 Cart <span class="cart-count" id="cartCount">0</span></a>
+  </div>
+</header>
+
+<div class="page-header">
+  <h1>Your Cart</h1>
+  <p>Review your rugs, then send your order via WhatsApp</p>
+</div>
+
+<div class="cart-container" id="cartContainer"></div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h4>Rug World</h4>
+      <p>Custom-made rugs for boys and girls. Gaborone, Botswana.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📞 77429103</p>
+      <p>✉️ legaswaadolf4@gmail.com</p>
+      <p>📸 @_adolf.xyz</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Rug World. All rights reserved.</div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+function renderCart() {
+  const cart = getCart();
+  const container = document.getElementById('cartContainer');
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="empty-cart">
+        <div style="font-size: 3rem; margin-bottom: 16px;">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p style="margin: 12px 0 24px;">Add some custom rugs to get started.</p>
+        <a href="boys.html" class="btn">Shop Boys</a>
+        <a href="girls.html" class="btn btn-outline" style="border-color: var(--primary); color: var(--primary);">Shop Girls</a>
+      </div>
+    `;
+    return;
+  }
+
+  let total = 0;
+  const itemsHtml = cart.map(item => {
+    total += item.price * item.qty;
+    return `
+      <div class="cart-item">
+        <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/90x90/e94560/ffffff?text=?'">
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <div class="price">P${item.price} each</div>
+          <button class="remove-btn" onclick="removeFromCart('${item.id}'); renderCart();">Remove</button>
+        </div>
+        <div class="cart-item-qty">
+          <button onclick="updateQty('${item.id}', -1); renderCart();">−</button>
+          <span>${item.qty}</span>
+          <button onclick="updateQty('${item.id}', 1); renderCart();">+</button>
+        </div>
+        <div style="font-weight: 800; min-width: 70px; text-align: right;">P${item.price * item.qty}</div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    ${itemsHtml}
+    <div class="cart-summary">
+      <div class="total-row">
+        <span>Total</span>
+        <span>P${total}</span>
+      </div>
+      <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">
+        📱 Send Order via WhatsApp
+      </button>
+      <p style="text-align: center; color: var(--gray); font-size: 0.85rem; margin-top: 12px;">
+        Your order will be sent to 77429103 on WhatsApp for confirmation.
+      </p>
+    </div>
+  `;
+}
+
+function sendWhatsAppOrder() {
+  const cart = getCart();
+  if (cart.length === 0) {
+    alert('Your cart is empty!');
+    return;
+  }
+
+  let total = 0;
+  let message = '*🛒 New Order — Rug World*%0A%0A';
+
+  cart.forEach((item, i) => {
+    const subtotal = item.price * item.qty;
+    total += subtotal;
+    message += `${i + 1}. *${item.name}* — P${item.price} x ${item.qty} = *P${subtotal}*%0A`;
+  });
+
+  message += `%0A*Total: P${total}*%0A%0A`;
+  message += `📍 Delivery location: [Please provide your address]%0A`;
+  message += `👤 Name: [Please provide your name]`;
+
+  const phone = '26777429103';
+  window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+}
+
+renderCart();
+updateCartCount();
+</script>
+</body>
+</html>
